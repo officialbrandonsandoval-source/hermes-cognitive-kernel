@@ -1,0 +1,14 @@
+#!/usr/bin/env python3.11
+"""Repo-local launcher for the Hermes Cognitive Kernel CLI."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from hermes_cognitive_kernel.cli import main  # noqa: E402
+
+raise SystemExit(main())

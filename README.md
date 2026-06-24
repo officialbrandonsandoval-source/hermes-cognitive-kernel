@@ -10,6 +10,9 @@ This project implements the runnable foundation for the system described in the 
 - SQLite persistence for runs, observations, facts, goals, feedback, proposals, approvals, and events
 - Structured JSONL runtime logs
 - Durable approval ledger before external side effects
+- Approval-backed policy gate for future external actions
+- Config-file, pyproject, CLI, and environment overrides
+- Animated browser visual demos from runtime state
 - Agent state transfer boundaries
 - Shared agent memory and collective intelligence merging
 - A main orchestration controller
@@ -31,8 +34,8 @@ The system is designed to avoid fake certainty. It treats consciousness-related 
 
 ```bash
 cd /Users/brandonsandoval/Projects/hermes-cognitive-kernel
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-PYTHONPATH=src python3 -m hermes_cognitive_kernel.cli --demo
+PYTHONPATH=src python3.11 -m unittest discover -s tests -v
+PYTHONPATH=src python3.11 -m hermes_cognitive_kernel.cli --demo
 ```
 
 Or use the included Makefile:
@@ -45,8 +48,16 @@ make demo
 Run with durable runtime summary:
 
 ```bash
-PYTHONPATH=src python3 -m hermes_cognitive_kernel.cli --demo --persistence-summary
+PYTHONPATH=src python3.11 -m hermes_cognitive_kernel.cli --demo --persistence-summary
 ```
+
+Run the visual demo command the repo now supports:
+
+```bash
+PATH="$PWD/bin:$PATH" hermes-cli --persistence-summary --visual-demo --demo-mode advanced --demo-duration 60
+```
+
+The command writes a self-contained animated HTML artifact under `.runtime/visuals/`.
 
 ## Architecture
 

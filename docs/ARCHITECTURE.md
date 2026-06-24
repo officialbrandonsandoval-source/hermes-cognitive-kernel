@@ -10,7 +10,9 @@ The implementation is modular so heavier components can replace the default adap
 - `SymbolicReasoningEngine` can be replaced by RDFLib, OWL, Prolog, Datalog, or a graph database.
 - `SQLitePersistence` can be replaced or supplemented by Postgres, Supabase, Redis, NATS, or a vector store.
 - `StructuredLogger` writes JSONL events and mirrors events into SQLite.
-- `ApprovalLedger` is the checkpoint before governed changes or future external side effects.
+- `ApprovalLedger` and `PolicyGate` form the checkpoint before governed changes or future external side effects.
+- `KernelConfig` loads from pyproject, config files, CLI flags, and environment variables.
+- `VisualDemoRenderer` writes self-contained animated HTML demos from runtime state.
 - `OptimizationEngine` can be connected to a human-approved deployment/change-management pipeline.
 
 ## Capability classification

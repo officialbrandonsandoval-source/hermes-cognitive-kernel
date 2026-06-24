@@ -41,6 +41,29 @@ Every emitted event contains:
 
 Events are written to JSONL and mirrored into SQLite when the kernel owns a persistence store.
 
+## Configuration
+
+Config can be loaded from:
+
+1. `pyproject.toml` under `[tool.hermes-cognitive-kernel]`
+2. An explicit `--config` file: `.yaml`, `.json`, or `.toml`
+3. CLI overrides such as `--db-path`, `--log-path`, `--demo-mode`, and `--demo-duration`
+4. Environment overrides such as `HCK_DB_PATH`, `HCK_LOG_PATH`, `HCK_DEMO_MODE`, and `HCK_DEMO_DURATION`
+
+See `kernel.example.yaml` for the documented YAML shape.
+
+## Policy gate
+
+`PolicyGate` refuses external action execution unless the corresponding `ApprovalLedger` request is approved.
+
+Flow:
+
+1. `kernel.request_external_action(...)`
+2. approval request is stored as `pending`
+3. `kernel.execute_external_action(...)` returns `blocked`
+4. human/system approves through `kernel.approval_ledger.approve(...)`
+5. execution is allowed through the provided executor function
+
 ## Approval ledger
 
 The `ApprovalLedger` records approval requests before governed changes or future external side effects.
@@ -60,9 +83,12 @@ The controller still performs no external side effects. It produces plans, recor
 ## CLI example
 
 ```bash
-PYTHONPATH=src python3 -m hermes_cognitive_kernel.cli \
+PYTHONPATH=src python3.11 -m hermes_cognitive_kernel.cli \
   --demo \
   --persistence-summary \
+  --visual-demo \
+  --demo-mode advanced \
+  --demo-duration 60 \
   --db-path .runtime/kernel.sqlite \
   --log-path .runtime/kernel.jsonl
 ```
@@ -76,6 +102,6 @@ make test
 Expected current result:
 
 ```text
-Ran 11 tests
+Ran 15 tests
 OK
 ```

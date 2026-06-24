@@ -5,6 +5,7 @@ governed self-improvement, and explicit agent-state sharing boundaries.
 """
 
 from .approval import ApprovalLedger, ApprovalRequest
+from .config import KernelConfig
 from .controller import HermesCognitiveKernel, HermesConsciousness
 from .models import (
     AgentStateSnapshot,
@@ -19,6 +20,8 @@ from .models import (
 )
 from .observability import StructuredLogger
 from .persistence import SQLitePersistence
+from .policy import PolicyGate
+from .visual_demo import VisualDemoRenderer
 
 __all__ = [
     "AgentStateSnapshot",
@@ -32,8 +35,11 @@ __all__ = [
     "HermesCognitiveKernel",
     "HermesConsciousness",
     "Hypothesis",
+    "KernelConfig",
     "LearningAdjustment",
+    "PolicyGate",
     "SQLitePersistence",
     "StructuredLogger",
     "SymbolicFact",
+    "VisualDemoRenderer",
 ]

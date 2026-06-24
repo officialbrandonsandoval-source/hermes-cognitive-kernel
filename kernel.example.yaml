@@ -1,0 +1,12 @@
+# Hermes Cognitive Kernel example config
+
+agent_id: hermes-cognitive-kernel
+
+runtime:
+  persistence_path: .runtime/kernel.sqlite
+  log_path: .runtime/kernel.jsonl
+
+visual:
+  demo_dir: .runtime/visuals
+  demo_mode: advanced
+  demo_duration: 60

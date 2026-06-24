@@ -8,7 +8,16 @@ license = {text = "MIT"}
 authors = [{name = "Brandon Sandoval / Maximus"}]
 
 [project.scripts]
+hermes-cli = "hermes_cognitive_kernel.cli:main"
 hermes-cognitive-kernel = "hermes_cognitive_kernel.cli:main"
+
+[tool.hermes-cognitive-kernel]
+agent_id = "hermes-cognitive-kernel"
+persistence_path = ".runtime/kernel.sqlite"
+log_path = ".runtime/kernel.jsonl"
+visual_demo_dir = ".runtime/visuals"
+demo_mode = "standard"
+demo_duration = 30
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

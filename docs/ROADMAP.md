@@ -18,7 +18,9 @@
 - [x] Structured JSONL logging
 - [x] Approval ledger for governed self-improvement proposals
 - [x] Explicit external-side-effect boundary before any real-world action wiring
-- [ ] Config file support
+- [x] Approval-backed policy gate that blocks execution until approval
+- [x] Config file, pyproject, CLI, and environment override support
+- [x] Animated visual demo mode from runtime state
 
 ## Phase 3 — Real model adapters
 

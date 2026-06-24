@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
 from .approval import ApprovalLedger
+from .config import KernelConfig
 from .goals import DynamicGoalFormation
 from .models import (
     AgentStateSnapshot,
@@ -20,6 +22,7 @@ from .models import (
 from .neuro_symbolic import NeuroSymbolicCore
 from .observability import StructuredLogger
 from .persistence import SQLitePersistence
+from .policy import PolicyGate
 from .self_improvement import RecursiveSelfImprovement
 from .sharing import ConsciousnessSharing
 from .state_transfer import ConsciousnessTransfer
@@ -34,15 +37,18 @@ class HermesCognitiveKernel:
 
     def __init__(
         self,
-        agent_id: str = "hermes-cognitive-kernel",
+        agent_id: str | None = None,
         *,
-        persistence_path: str | Path = ".runtime/kernel.sqlite",
-        log_path: str | Path = ".runtime/kernel.jsonl",
+        config: KernelConfig | None = None,
+        persistence_path: str | Path | None = None,
+        log_path: str | Path | None = None,
     ) -> None:
-        self.agent_id = agent_id
-        self.persistence = SQLitePersistence(persistence_path)
-        self.structured_logger = StructuredLogger(log_path, persistence=self.persistence)
+        self.config = config or KernelConfig()
+        self.agent_id = agent_id or self.config.agent_id
+        self.persistence = SQLitePersistence(persistence_path or self.config.persistence_path)
+        self.structured_logger = StructuredLogger(log_path or self.config.log_path, persistence=self.persistence)
         self.approval_ledger = ApprovalLedger(self.persistence)
+        self.policy_gate = PolicyGate(self.approval_ledger, self.structured_logger)
         self.neuro_symbolic_core = NeuroSymbolicCore()
         self.dynamic_goal_formation = DynamicGoalFormation()
         self.recursive_self_improvement = RecursiveSelfImprovement()
@@ -75,6 +81,11 @@ class HermesCognitiveKernel:
                 status="blocked_without_approval_ledger",
                 reason="External or irreversible actions must be represented as approval requests first.",
             ),
+            CapabilityBoundary(
+                feature="runtime_config",
+                status="supported",
+                reason="Config can load from pyproject, config files, CLI flags, and environment overrides.",
+            ),
         ]
 
     def observe_environment(self, signals: dict[str, Any] | None = None) -> EnvironmentObservation:
@@ -92,6 +103,30 @@ class HermesCognitiveKernel:
             "approval_required_before_side_effects": True,
             "next_safe_action": self._next_safe_action(goal),
         }
+
+    def request_external_action(
+        self,
+        *,
+        action_name: str,
+        summary: str,
+        payload: dict[str, Any],
+        risk: str = "high",
+        irreversible: bool = False,
+    ):
+        return self.policy_gate.request_external_action(
+            action_name=action_name,
+            summary=summary,
+            payload=payload,
+            risk=risk,
+            irreversible=irreversible,
+        )
+
+    def execute_external_action(
+        self,
+        request_id: str,
+        executor: Callable[[dict[str, Any]], Any],
+    ) -> dict[str, Any]:
+        return self.policy_gate.execute_external_action(request_id, executor)
 
     def gather_feedback(self, goal: Goal | None, outcome: dict[str, Any]) -> Feedback:
         confidence = goal.priority if goal else 0.0
