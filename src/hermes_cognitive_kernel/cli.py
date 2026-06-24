@@ -42,6 +42,21 @@ def main(argv: list[str] | None = None) -> int:
         default=[],
         help="Observation signal as key=value. May be provided multiple times.",
     )
+    parser.add_argument(
+        "--db-path",
+        default=".runtime/kernel.sqlite",
+        help="SQLite runtime database path.",
+    )
+    parser.add_argument(
+        "--log-path",
+        default=".runtime/kernel.jsonl",
+        help="Structured JSONL runtime log path.",
+    )
+    parser.add_argument(
+        "--persistence-summary",
+        action="store_true",
+        help="Include table counts after the run.",
+    )
     args = parser.parse_args(argv)
 
     signals = parse_signal(args.signal)
@@ -52,8 +67,10 @@ def main(argv: list[str] | None = None) -> int:
             "error_count": 7,
         }
 
-    kernel = HermesConsciousness()
+    kernel = HermesConsciousness(persistence_path=args.db_path, log_path=args.log_path)
     result = kernel.run_once(signals)
+    if args.persistence_summary:
+        result["persistence_summary"] = kernel.persistence_summary()
     print(json.dumps(to_jsonable(result), indent=2, sort_keys=True))
     return 0
 

@@ -7,6 +7,9 @@ This project implements the runnable foundation for the system described in the 
 - Neuro-symbolic hybrid processing
 - Dynamic goal formation
 - Governed recursive self-improvement proposals
+- SQLite persistence for runs, observations, facts, goals, feedback, proposals, approvals, and events
+- Structured JSONL runtime logs
+- Durable approval ledger before external side effects
 - Agent state transfer boundaries
 - Shared agent memory and collective intelligence merging
 - A main orchestration controller
@@ -37,6 +40,12 @@ Or use the included Makefile:
 ```bash
 make test
 make demo
+```
+
+Run with durable runtime summary:
+
+```bash
+PYTHONPATH=src python3 -m hermes_cognitive_kernel.cli --demo --persistence-summary
 ```
 
 ## Architecture

@@ -14,10 +14,10 @@
 
 ## Phase 2 — Durable runtime
 
-- [ ] SQLite persistence for facts, observations, goals, and feedback
-- [ ] Structured logging
-- [ ] Policy gate before external actions
-- [ ] Approval ledger for self-improvement proposals
+- [x] SQLite persistence for facts, observations, goals, feedback, runs, events, and proposals
+- [x] Structured JSONL logging
+- [x] Approval ledger for governed self-improvement proposals
+- [x] Explicit external-side-effect boundary before any real-world action wiring
 - [ ] Config file support
 
 ## Phase 3 — Real model adapters

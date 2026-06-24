@@ -8,7 +8,9 @@ The implementation is modular so heavier components can replace the default adap
 
 - `NeuralPatternCore` can be replaced by PyTorch, TensorFlow, ONNX, llama.cpp, or an API model.
 - `SymbolicReasoningEngine` can be replaced by RDFLib, OWL, Prolog, Datalog, or a graph database.
-- `SharedMemory` can be replaced by SQLite, Postgres, Supabase, Redis, NATS, or a vector store.
+- `SQLitePersistence` can be replaced or supplemented by Postgres, Supabase, Redis, NATS, or a vector store.
+- `StructuredLogger` writes JSONL events and mirrors events into SQLite.
+- `ApprovalLedger` is the checkpoint before governed changes or future external side effects.
 - `OptimizationEngine` can be connected to a human-approved deployment/change-management pipeline.
 
 ## Capability classification

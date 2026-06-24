@@ -1,7 +1,7 @@
 .PHONY: test demo
 
 test:
-	@PYTHONPATH=src python3 -m unittest discover -s tests -v
+	@PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -B -m unittest discover -s tests -v
 
 demo:
-	@PYTHONPATH=src python3 -m hermes_cognitive_kernel.cli --demo
+	@PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -B -m hermes_cognitive_kernel.cli --demo
