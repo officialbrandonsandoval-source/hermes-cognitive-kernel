@@ -1,0 +1,18 @@
+[project]
+name = "hermes-cognitive-kernel"
+version = "0.1.0"
+description = "Truth-bounded modular cognitive architecture scaffold for neuro-symbolic reasoning, dynamic goals, governed self-improvement, and agent state sharing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Brandon Sandoval / Maximus"}]
+
+[project.scripts]
+hermes-cognitive-kernel = "hermes_cognitive_kernel.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

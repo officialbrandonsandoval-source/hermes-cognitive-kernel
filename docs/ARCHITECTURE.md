@@ -1,0 +1,32 @@
+# Architecture Notes
+
+## Design objective
+
+Build the requested massive-system foundation without pretending unsupported science is real.
+
+The implementation is modular so heavier components can replace the default adapters:
+
+- `NeuralPatternCore` can be replaced by PyTorch, TensorFlow, ONNX, llama.cpp, or an API model.
+- `SymbolicReasoningEngine` can be replaced by RDFLib, OWL, Prolog, Datalog, or a graph database.
+- `SharedMemory` can be replaced by SQLite, Postgres, Supabase, Redis, NATS, or a vector store.
+- `OptimizationEngine` can be connected to a human-approved deployment/change-management pipeline.
+
+## Capability classification
+
+| Capability | Status | Reason |
+|---|---|---|
+| Neuro-symbolic pattern-to-fact flow | Verified in tests | Runs locally with deterministic outputs. |
+| Dynamic goal selection | Verified in tests | Error spikes select triage goal. |
+| Recursive self-improvement | Bounded prototype | Produces dry-run proposals only. |
+| Agent state transfer | Verified in tests | Writes JSON snapshots with explicit boundary labels. |
+| Consciousness transfer | Unsupported | No valid implementation exists here. |
+| Consciousness sharing | Reframed | Implemented as explicit agent runtime-state merge only. |
+
+## Upgrade path
+
+1. Replace `NeuralPatternCore.predict()` with a real model adapter.
+2. Add persistence to `SymbolicReasoningEngine`.
+3. Add an approval ledger for `OptimizationEngine` proposals.
+4. Add transport-backed shared memory with access control.
+5. Add observability: structured logs, metrics, traces, and audit trails.
+6. Add policy gates before any real-world actuator or external API write.
