@@ -10,3 +10,10 @@ visual:
   demo_dir: .runtime/visuals
   demo_mode: advanced
   demo_duration: 60
+
+model:
+  provider: dry_run
+  name: kernel-dry-run
+  endpoint: ""
+  api_key_env: ""
+  timeout_seconds: 30

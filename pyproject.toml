@@ -18,6 +18,11 @@ log_path = ".runtime/kernel.jsonl"
 visual_demo_dir = ".runtime/visuals"
 demo_mode = "standard"
 demo_duration = 30
+model_provider = "dry_run"
+model_name = "kernel-dry-run"
+model_endpoint = ""
+model_api_key_env = ""
+model_timeout_seconds = 30
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -28,7 +28,11 @@
 
 ## Phase 3 — Real model adapters
 
-- [ ] Local LLM adapter
+- [x] Truth-bounded model adapter runtime boundary
+- [x] Dry-run adapter with no network call
+- [x] Local Ollama adapter boundary for loopback endpoints
+- [x] Approval-gated OpenAI-compatible HTTP adapter
+- [x] Prompt-hash approval matching so approved calls cannot be swapped silently
 - [ ] Embedding model adapter
 - [ ] Optional PyTorch/ONNX classifier adapter
 - [ ] Symbolic ontology backend
