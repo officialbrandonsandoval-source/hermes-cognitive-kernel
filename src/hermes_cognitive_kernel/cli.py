@@ -11,6 +11,7 @@ from typing import Any
 from .config import KernelConfig
 from .controller import HermesConsciousness
 from .models import to_jsonable
+from .perception import PerceptionRuntime
 from .visual_demo import VisualDemoRenderer
 
 
@@ -58,6 +59,26 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--demo-mode", choices=["standard", "advanced"], help="Visual demo mode.")
     parser.add_argument("--demo-duration", type=int, help="Visual demo duration in seconds.")
     parser.add_argument("--visual-output-dir", help="Directory for generated visual demo HTML.")
+    parser.add_argument(
+        "--visual-recognition",
+        action="store_true",
+        help="Record a governed request for visual recognition; does not start camera capture.",
+    )
+    parser.add_argument(
+        "--facial-recognition",
+        action="store_true",
+        help="Record a governed biometric request; does not identify faces or start capture.",
+    )
+    parser.add_argument(
+        "--eye-tracking",
+        action="store_true",
+        help="Record a governed eye-tracking request; does not start gaze capture.",
+    )
+    parser.add_argument(
+        "--emotional-tracking",
+        action="store_true",
+        help="Record an unsupported sensitive-inference request; does not infer emotions.",
+    )
     parser.add_argument("--show-config", action="store_true", help="Include effective config in JSON output.")
     parser.add_argument("--output-json", help="Also write the JSON command result to this file.")
     return parser
@@ -87,6 +108,17 @@ def main(argv: list[str] | None = None) -> int:
 
     kernel = HermesConsciousness(config=effective)
     result = kernel.run_once(signals)
+    perception_request = {
+        "visual_recognition": args.visual_recognition,
+        "facial_recognition": args.facial_recognition,
+        "eye_tracking": args.eye_tracking,
+        "emotional_tracking": args.emotional_tracking,
+    }
+    if any(perception_request.values()):
+        result["perception"] = PerceptionRuntime(
+            kernel.approval_ledger,
+            kernel.structured_logger,
+        ).prepare(perception_request)
     if args.persistence_summary:
         result["persistence_summary"] = kernel.persistence_summary()
     if args.visual_demo:

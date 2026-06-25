@@ -43,7 +43,11 @@ class VisualDemoRenderer:
         selected_goal = jsonable.get("selected_goal") or {}
         facts = jsonable.get("facts") or []
         goals = jsonable.get("goals") or []
-        approvals = jsonable.get("approval_requests") or []
+        approvals = list(jsonable.get("approval_requests") or [])
+        perception = jsonable.get("perception") or {}
+        perception_approvals = list(perception.get("approval_requests") or [])
+        approvals.extend(perception_approvals)
+        perception_capabilities = list(perception.get("capabilities") or [])
         boundaries = jsonable.get("boundaries") or []
         return {
             "title": "Hermes Cognitive Kernel",
@@ -65,6 +69,11 @@ class VisualDemoRenderer:
             "boundaries": [
                 f"{boundary.get('feature')}: {boundary.get('status')}" for boundary in boundaries[:8]
             ],
+            "perception": [
+                f"{capability.get('feature')}: {capability.get('status')}"
+                for capability in perception_capabilities[:8]
+            ],
+            "captureStarted": bool(perception.get("capture_started", False)),
         }
 
     def _html(self, payload: dict[str, Any]) -> str:
@@ -134,7 +143,7 @@ class VisualDemoRenderer:
     $('approvalCount').textContent = DATA.approvalCount;
     $('boundaryCount').textContent = DATA.boundaryCount;
     const stream = $('stream');
-    [...DATA.goals.map(g => 'GOAL · ' + g), ...DATA.facts.map(f => 'FACT · ' + f), ...DATA.boundaries.map(b => 'BOUNDARY · ' + b)].forEach((line) => {{
+    [...DATA.goals.map(g => 'GOAL · ' + g), ...DATA.facts.map(f => 'FACT · ' + f), ...DATA.perception.map(p => 'PERCEPTION · ' + p), ...DATA.boundaries.map(b => 'BOUNDARY · ' + b)].forEach((line) => {{
       const div = document.createElement('div');
       div.className = 'line';
       div.textContent = line;

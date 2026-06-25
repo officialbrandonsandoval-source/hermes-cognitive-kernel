@@ -36,6 +36,26 @@ Open the generated HTML path in a browser to view the real-time canvas animation
 make visual-demo
 ```
 
+## Perception request flags
+
+The CLI accepts the following flags so operators can request future perception capability reviews without crashing the demo command:
+
+```bash
+--visual-recognition
+--facial-recognition
+--eye-tracking
+--emotional-tracking
+```
+
+Current behavior is deliberately bounded:
+
+- no camera capture starts
+- no microphone capture starts
+- no facial identity recognition runs
+- no gaze tracking runs
+- no emotion inference is claimed as truth
+- approval requests are created for future adapter review
+
 ## Configuration
 
 Default values come from `pyproject.toml` under:

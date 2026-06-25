@@ -19,6 +19,7 @@ from .models import (
     SymbolicFact,
 )
 from .observability import StructuredLogger
+from .perception import PerceptionRuntime
 from .persistence import SQLitePersistence
 from .policy import PolicyGate
 from .visual_demo import VisualDemoRenderer
@@ -37,6 +38,7 @@ __all__ = [
     "Hypothesis",
     "KernelConfig",
     "LearningAdjustment",
+    "PerceptionRuntime",
     "PolicyGate",
     "SQLitePersistence",
     "StructuredLogger",

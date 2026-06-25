@@ -18,6 +18,9 @@ class SQLitePersistence:
     events. It does not perform external side effects.
     """
 
+    SCHEMA_VERSION = 1
+    MIGRATIONS = {1: "initial durable runtime schema"}
+
     def __init__(self, path: str | Path = ".runtime/kernel.sqlite") -> None:
         self.path = Path(path).expanduser().resolve()
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -114,8 +117,37 @@ class SQLitePersistence:
                     timestamp TEXT NOT NULL,
                     payload_json TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS schema_migrations (
+                    version INTEGER PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    applied_at TEXT NOT NULL
+                );
                 """
             )
+            self._record_current_schema_version(conn)
+
+    def _record_current_schema_version(self, conn: sqlite3.Connection) -> None:
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO schema_migrations (version, name, applied_at)
+            VALUES (?, ?, ?)
+            """,
+            (
+                self.SCHEMA_VERSION,
+                self.MIGRATIONS[self.SCHEMA_VERSION],
+                utc_now_iso(),
+            ),
+        )
+
+    def schema_version(self) -> int:
+        versions = self.migration_versions()
+        return max(versions) if versions else 0
+
+    def migration_versions(self) -> list[int]:
+        with self._connect() as conn:
+            rows = conn.execute("SELECT version FROM schema_migrations ORDER BY version ASC").fetchall()
+        return [int(row["version"]) for row in rows]
 
     def record_run(
         self,
@@ -348,6 +380,7 @@ class SQLitePersistence:
 
     def counts(self) -> dict[str, int]:
         tables = [
+            "schema_migrations",
             "runs",
             "observations",
             "facts",

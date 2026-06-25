@@ -21,6 +21,10 @@
 - [x] Approval-backed policy gate that blocks execution until approval
 - [x] Config file, pyproject, CLI, and environment override support
 - [x] Animated visual demo mode from runtime state
+- [x] Truth-bounded perception request flags for visual/facial/eye/emotional tracking
+- [x] SQLite schema migration tracking
+- [x] GitHub Actions CI workflow
+- [x] Global launcher install script
 
 ## Phase 3 — Real model adapters
 

@@ -12,6 +12,7 @@ The implementation is modular so heavier components can replace the default adap
 - `StructuredLogger` writes JSONL events and mirrors events into SQLite.
 - `ApprovalLedger` and `PolicyGate` form the checkpoint before governed changes or future external side effects.
 - `KernelConfig` loads from pyproject, config files, CLI flags, and environment variables.
+- `PerceptionRuntime` accepts visual/facial/eye/emotional tracking requests only as governed, non-capturing capability reviews.
 - `VisualDemoRenderer` writes self-contained animated HTML demos from runtime state.
 - `OptimizationEngine` can be connected to a human-approved deployment/change-management pipeline.
 

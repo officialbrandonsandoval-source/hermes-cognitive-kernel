@@ -33,7 +33,7 @@ The system is designed to avoid fake certainty. It treats consciousness-related 
 ## Quick start
 
 ```bash
-cd /Users/brandonsandoval/Projects/hermes-cognitive-kernel
+cd /path/to/hermes-cognitive-kernel
 PYTHONPATH=src python3.11 -m unittest discover -s tests -v
 PYTHONPATH=src python3.11 -m hermes_cognitive_kernel.cli --demo
 ```
@@ -44,6 +44,16 @@ Or use the included Makefile:
 make test
 make demo
 ```
+
+Or install the repo-local launcher into `~/.local/bin`:
+
+```bash
+scripts/install-hermes-cli.sh --dry-run
+scripts/install-hermes-cli.sh
+hermes-cli --help
+```
+
+The installer refuses to overwrite a non-symlink target unless `--force` is passed.
 
 Run with durable runtime summary:
 
@@ -58,6 +68,22 @@ PATH="$PWD/bin:$PATH" hermes-cli --persistence-summary --visual-demo --demo-mode
 ```
 
 The command writes a self-contained animated HTML artifact under `.runtime/visuals/`.
+
+The CLI also accepts perception request flags:
+
+```bash
+PATH="$PWD/bin:$PATH" hermes-cli \
+  --persistence-summary \
+  --visual-demo \
+  --demo-mode advanced \
+  --demo-duration 60 \
+  --visual-recognition \
+  --facial-recognition \
+  --eye-tracking \
+  --emotional-tracking
+```
+
+Those flags are truth-bounded. They record governed requests and approval entries, but they do **not** start camera, microphone, biometric, gaze, or emotion capture.
 
 ## Architecture
 

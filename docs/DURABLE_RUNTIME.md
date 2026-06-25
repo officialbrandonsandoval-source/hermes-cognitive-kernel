@@ -80,6 +80,21 @@ Statuses:
 
 The controller still performs no external side effects. It produces plans, records proposals, and opens approval requests when a proposed change requires human approval.
 
+## Schema migrations
+
+The SQLite store now records applied schema versions in `schema_migrations`.
+
+Useful checks:
+
+```python
+from hermes_cognitive_kernel.persistence import SQLitePersistence
+store = SQLitePersistence('.runtime/kernel.sqlite')
+print(store.schema_version())
+print(store.migration_versions())
+```
+
+See `docs/SCHEMA.md` for table documentation and migration rules.
+
 ## CLI example
 
 ```bash
@@ -102,6 +117,6 @@ make test
 Expected current result:
 
 ```text
-Ran 15 tests
+Ran 18 tests
 OK
 ```

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package
+        run: python -m pip install --upgrade pip && python -m pip install -e .
+
+      - name: Run tests
+        run: make test
+
+      - name: CLI smoke test
+        run: |
+          hermes-cli --demo --persistence-summary --visual-demo --demo-mode advanced --demo-duration 1 --output-json /tmp/hck-ci-output.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path('/tmp/hck-ci-output.json').read_text())
+          assert data['selected_goal']['name'] == 'triage_error_signal'
+          assert data['visual_demo']['status'] == 'created'
+          assert Path(data['visual_demo']['path']).exists()
+          PY
