@@ -11,6 +11,7 @@ This project implements the runnable foundation for the system described in the 
 - Structured JSONL runtime logs
 - Durable approval ledger before external side effects
 - Approval-backed policy gate for future external actions
+- Truth-bounded local/cloud model adapter runtime with approval-gated remote calls
 - Config-file, pyproject, CLI, and environment overrides
 - Animated browser visual demos from runtime state
 - Agent state transfer boundaries
@@ -85,6 +86,17 @@ PATH="$PWD/bin:$PATH" hermes-cli \
 
 Those flags are truth-bounded. They record governed requests and approval entries, but they do **not** start camera, microphone, biometric, gaze, or emotion capture.
 
+Run the dry-run model adapter boundary:
+
+```bash
+PATH="$PWD/bin:$PATH" hermes-cli \
+  --demo \
+  --model-prompt "Explain the selected goal in one sentence." \
+  --model-provider dry_run
+```
+
+Remote/cloud model adapters are approval-gated. See [`docs/MODEL_ADAPTERS.md`](docs/MODEL_ADAPTERS.md).
+
 ## Architecture
 
 ```text
@@ -97,6 +109,10 @@ HermesConsciousness / HermesCognitiveKernel
 │   ├── CuriosityModule             # novelty scoring
 │   ├── HypothesisGenerator         # testable hypotheses from facts
 │   └── GoalManager                 # value/risk/novelty/urgency scoring
+├── ModelAdapterRuntime
+│   ├── DryRunModelAdapter          # default no-network boundary
+│   ├── OllamaAdapter               # local loopback model calls
+│   └── OpenAICompatibleAdapter     # approval-gated HTTP model calls
 ├── RecursiveSelfImprovement
 │   ├── MetaLearningController      # feedback -> learning adjustments
 │   └── OptimizationEngine          # dry-run governed proposals, not self-modifying code

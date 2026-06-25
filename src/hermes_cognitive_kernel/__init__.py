@@ -7,6 +7,7 @@ governed self-improvement, and explicit agent-state sharing boundaries.
 from .approval import ApprovalLedger, ApprovalRequest
 from .config import KernelConfig
 from .controller import HermesCognitiveKernel, HermesConsciousness
+from .model_adapters import ModelAdapterConfig, ModelRuntime
 from .models import (
     AgentStateSnapshot,
     CapabilityBoundary,
@@ -38,6 +39,8 @@ __all__ = [
     "Hypothesis",
     "KernelConfig",
     "LearningAdjustment",
+    "ModelAdapterConfig",
+    "ModelRuntime",
     "PerceptionRuntime",
     "PolicyGate",
     "SQLitePersistence",

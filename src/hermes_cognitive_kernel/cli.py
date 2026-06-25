@@ -11,6 +11,7 @@ from typing import Any
 from .config import KernelConfig
 from .controller import HermesConsciousness
 from .models import to_jsonable
+from .model_adapters import ModelAdapterConfig, ModelRuntime
 from .perception import PerceptionRuntime
 from .visual_demo import VisualDemoRenderer
 
@@ -59,6 +60,20 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--demo-mode", choices=["standard", "advanced"], help="Visual demo mode.")
     parser.add_argument("--demo-duration", type=int, help="Visual demo duration in seconds.")
     parser.add_argument("--visual-output-dir", help="Directory for generated visual demo HTML.")
+    parser.add_argument("--model-prompt", help="Prompt to send through the configured model adapter boundary.")
+    parser.add_argument(
+        "--model-provider",
+        choices=["dry_run", "ollama", "openai_compatible"],
+        help="Model adapter provider. Default is dry_run.",
+    )
+    parser.add_argument("--model-name", help="Model name for the adapter.")
+    parser.add_argument("--model-endpoint", help="HTTP endpoint for ollama or OpenAI-compatible adapters.")
+    parser.add_argument("--model-api-key-env", help="Environment variable name containing the model API key.")
+    parser.add_argument("--model-timeout", type=int, help="Model HTTP timeout in seconds.")
+    parser.add_argument(
+        "--model-approval-request-id",
+        help="Approved request ID required before governed remote/cloud model calls execute.",
+    )
     parser.add_argument(
         "--visual-recognition",
         action="store_true",
@@ -96,6 +111,13 @@ def main(argv: list[str] | None = None) -> int:
         visual_demo_dir=args.visual_output_dir or loaded.visual_demo_dir,
         demo_mode=args.demo_mode or loaded.demo_mode,
         demo_duration=args.demo_duration if args.demo_duration is not None else loaded.demo_duration,
+        model_provider=args.model_provider or loaded.model_provider,
+        model_name=args.model_name or loaded.model_name,
+        model_endpoint=args.model_endpoint or loaded.model_endpoint,
+        model_api_key_env=args.model_api_key_env or loaded.model_api_key_env,
+        model_timeout_seconds=args.model_timeout
+        if args.model_timeout is not None
+        else loaded.model_timeout_seconds,
     )
 
     signals = parse_signal(args.signal)
@@ -119,6 +141,15 @@ def main(argv: list[str] | None = None) -> int:
             kernel.approval_ledger,
             kernel.structured_logger,
         ).prepare(perception_request)
+    if args.model_prompt:
+        result["model_call"] = ModelRuntime(
+            ModelAdapterConfig.from_kernel_config(effective),
+            kernel.approval_ledger,
+            kernel.structured_logger,
+        ).generate(
+            args.model_prompt,
+            approval_request_id=args.model_approval_request_id,
+        )
     if args.persistence_summary:
         result["persistence_summary"] = kernel.persistence_summary()
     if args.visual_demo:

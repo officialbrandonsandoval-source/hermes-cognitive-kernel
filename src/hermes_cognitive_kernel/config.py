@@ -20,6 +20,11 @@ class KernelConfig:
     visual_demo_dir: str = ".runtime/visuals"
     demo_mode: str = "standard"
     demo_duration: int = 30
+    model_provider: str = "dry_run"
+    model_name: str = "kernel-dry-run"
+    model_endpoint: str = ""
+    model_api_key_env: str = ""
+    model_timeout_seconds: int = 30
 
     @classmethod
     def load(
@@ -49,6 +54,11 @@ class KernelConfig:
             visual_demo_dir=str(data.get("visual_demo_dir", cls.visual_demo_dir)),
             demo_mode=str(data.get("demo_mode", cls.demo_mode)),
             demo_duration=int(data.get("demo_duration", cls.demo_duration)),
+            model_provider=str(data.get("model_provider", cls.model_provider)),
+            model_name=str(data.get("model_name", cls.model_name)),
+            model_endpoint=str(data.get("model_endpoint", cls.model_endpoint)),
+            model_api_key_env=str(data.get("model_api_key_env", cls.model_api_key_env)),
+            model_timeout_seconds=int(data.get("model_timeout_seconds", cls.model_timeout_seconds)),
         )
 
     def as_dict(self) -> dict[str, Any]:
@@ -59,6 +69,11 @@ class KernelConfig:
             "visual_demo_dir": self.visual_demo_dir,
             "demo_mode": self.demo_mode,
             "demo_duration": self.demo_duration,
+            "model_provider": self.model_provider,
+            "model_name": self.model_name,
+            "model_endpoint": self.model_endpoint,
+            "model_api_key_env": self.model_api_key_env,
+            "model_timeout_seconds": self.model_timeout_seconds,
         }
 
 
@@ -148,6 +163,7 @@ def _parse_scalar(value: str) -> Any:
 def _normalize_config(raw: Mapping[str, Any]) -> dict[str, Any]:
     runtime = _dict(raw.get("runtime"))
     visual = _dict(raw.get("visual"))
+    model = _dict(raw.get("model"))
     normalized = {
         "agent_id": raw.get("agent_id") or _dict(raw.get("kernel")).get("agent_id"),
         "persistence_path": raw.get("persistence_path")
@@ -164,6 +180,15 @@ def _normalize_config(raw: Mapping[str, Any]) -> dict[str, Any]:
         "demo_duration": raw.get("demo_duration")
         or visual.get("demo_duration")
         or visual.get("duration"),
+        "model_provider": raw.get("model_provider") or model.get("provider"),
+        "model_name": raw.get("model_name") or model.get("model_name") or model.get("name"),
+        "model_endpoint": raw.get("model_endpoint") or model.get("endpoint"),
+        "model_api_key_env": raw.get("model_api_key_env")
+        or model.get("api_key_env")
+        or model.get("api_key_environment"),
+        "model_timeout_seconds": raw.get("model_timeout_seconds")
+        or model.get("timeout_seconds")
+        or model.get("timeout"),
     }
     return {key: value for key, value in normalized.items() if value is not None}
 
@@ -178,6 +203,11 @@ def _env_overrides(env: Mapping[str, str]) -> dict[str, Any]:
         "HCK_VISUAL_OUTPUT_DIR": "visual_demo_dir",
         "HCK_DEMO_MODE": "demo_mode",
         "HCK_DEMO_DURATION": "demo_duration",
+        "HCK_MODEL_PROVIDER": "model_provider",
+        "HCK_MODEL_NAME": "model_name",
+        "HCK_MODEL_ENDPOINT": "model_endpoint",
+        "HCK_MODEL_API_KEY_ENV": "model_api_key_env",
+        "HCK_MODEL_TIMEOUT_SECONDS": "model_timeout_seconds",
     }
     overrides: dict[str, Any] = {}
     for env_key, config_key in mapping.items():
